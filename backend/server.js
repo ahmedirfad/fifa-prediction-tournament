@@ -9,9 +9,13 @@ connectDB();
 const app = express();
 
 app.use(cors({
-    origin: 'http://localhost:3000',
+    origin: [
+        'http://localhost:3000',
+        process.env.FRONTEND_URL,
+    ].filter(Boolean),
     credentials: true,
 }));
+
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
